@@ -2,7 +2,6 @@ use clap::{Parser, Subcommand};
 use codecrafters_interpreter::*;
 use miette::Context;
 use miette::IntoDiagnostic;
-use std::env;
 use std::fs;
 use std::path::PathBuf;
 
