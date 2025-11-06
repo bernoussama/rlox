@@ -61,9 +61,10 @@ impl<'de> Iterator for Lexer<'de> {
         loop {
             let mut chars = self.rest.chars();
             let c = chars.next()?;
+            let c_len = c.len_utf8();
             let c_str = &self.rest[..c.len_utf8()];
-            self.byte += c.len_utf8();
-            self.rest = &self.rest[self.byte..];
+            self.byte += c_len;
+            self.rest = &self.rest[c_len..];
 
             let just = move |kind: TokenKind| {
                 Some(Ok(Token {
